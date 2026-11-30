@@ -30,7 +30,7 @@ export default function HistoricoCalc({ lang, meses, ultimo, fuel: f0 = 'gs', li
   const form = (
     <>
       <SelectField id="hi-fuel" label={T(lang, 'Combustível', 'Fuel')} value={fuel} onChange={(v) => setFuel(v as Fuel)} options={fuelOpts(lang, FS)} />
-      <div className="grid gap-x-4 sm:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <SelectField id="hi-jan" label={T(lang, 'Período', 'Period')} value={String(janela)} onChange={(v) => setJanela(Number(v))} options={[{ value: '12', label: T(lang, '12 meses', '12 months') }, { value: '24', label: T(lang, '24 meses', '24 months') }, { value: '120', label: T(lang, 'Desde janeiro de 2023', 'Since January 2023') }]} />
         <NumberField id="hi-litros" label={T(lang, 'Litros', 'Litres')} value={litros} onChange={setLitros} unit="l" min={1} max={200} lang={lang} />
       </div>

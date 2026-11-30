@@ -7,8 +7,8 @@ import { displayDate } from '../../lib/format';
 const lang = 'en';
 ---
 <PageLayout title={`Legal notice – ${SITE_NAMES[lang]}`} description="Legal notice for Combustíveis Hoje PT: publisher, hosting, liability, intellectual property, where the DGEG, ENSE and JORAM data come from, and the law that applies to the site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Legal notice' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">Legal notice</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Legal notice</h1>
     <h2>Publisher</h2>
     <LegalIdentity lang={lang} />
     <p>Responsible for the content of {SITE_URL}: {AUTHOR_NAME}. Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>

@@ -52,7 +52,7 @@ export function ResultPanel({ lang, head, value, sub, rows, notes = [], bar, hyp
       <p className="tabular-nums mt-1 text-4xl font-bold text-navy-900">{value}</p>
       {sub && <p className="tabular-nums mt-1 text-navy-700">{sub}</p>}
       {badge}
-      {bar && <div className="mt-4"><StackedBar segments={bar.segments} total={bar.total} ariaPrefix={bar.aria} /></div>}
+      {bar && <div className="mt-4"><StackedBar segments={bar.segments} total={bar.total} ariaPrefix={bar.aria} lang={lang} /></div>}
       <table className="mt-4 w-full text-sm"><tbody className="divide-y divide-navy-200">
         {rows.map((r, i) => <tr key={i} className={r.strong ? 'font-semibold' : ''}><td className={`py-1.5 pr-3 ${r.note ? 'text-navy-600' : 'text-navy-700'}`}>{r.label}</td><td className="tabular-nums py-1.5 text-right text-navy-900">{r.value}</td></tr>)}
       </tbody></table>
@@ -71,11 +71,16 @@ export function ResultPanel({ lang, head, value, sub, rows, notes = [], bar, hyp
 export function Frame({ form, result, after }: { form: ReactNode; result: ReactNode; after?: ReactNode }) {
   return (
     <div className="rechner not-prose rounded-xl border border-navy-200 bg-white p-4 sm:p-6" data-chrome>
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-6">
-        <form onSubmit={(e) => e.preventDefault()} className="content-start space-y-5">{form}</form>
-        {result}
+      <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-x-6">
+        {/* Colonne de gauche à l'ordinateur : les champs puis le détail (tableau des postos…) ; à côté d'un résultat
+            long, le formulaire seul laissait un vide de 270 px (check-rendu, 2026-11-30). Au téléphone (contents +
+            order), l'ordre reste formulaire, résultat, détail. */}
+        <div className="contents lg:block lg:min-w-0">
+          <form onSubmit={(e) => e.preventDefault()} className="content-start space-y-5">{form}</form>
+          {after && <div className="order-3 min-w-0">{after}</div>}
+        </div>
+        <div className="order-2 lg:sticky lg:top-20">{result}</div>
       </div>
-      {after}
     </div>
   );
 }

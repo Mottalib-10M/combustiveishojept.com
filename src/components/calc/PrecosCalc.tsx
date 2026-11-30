@@ -51,7 +51,7 @@ export default function PrecosCalc({ lang, datos, fuel: f0 = 'gs', concelho: c0 
   const form = (
     <>
       <SelectField id="pc-fuel" label={T(lang, 'Combustível', 'Fuel')} value={fuel} onChange={(v) => setFuel(v as Fuel)} options={fuelOpts(lang)} />
-      <div className="grid gap-x-4 sm:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <SelectField id="pc-dist" label={T(lang, 'Distrito', 'District')} value={dist} onChange={(v) => { setDist(v); setConc('*'); }} options={datos.distritos.map((d) => ({ value: d, label: d }))} />
         <SelectField id="pc-conc" label={T(lang, 'Concelho', 'Municipality')} value={cAtual} onChange={setConc} options={[{ value: '*', label: T(lang, 'Todo o distrito', 'Whole district') }, ...concelhos.map((c) => ({ value: c, label: c }))]} />
       </div>

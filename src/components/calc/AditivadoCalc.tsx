@@ -20,7 +20,7 @@ export default function AditivadoCalc({ lang, precos, consumos, familia: f0 = 'g
   const form = (
     <>
       <Botoes id="ad-fam" label={T(lang, 'Família', 'Fuel family')} value={fam} onChange={(v) => { setFam(v); setCons(consumos[v]); }} options={[{ value: 'gasoleo' as Fam, label: T(lang, 'Gasóleo', 'Diesel') }, { value: 'gasolina' as Fam, label: T(lang, 'Gasolina 95', 'Petrol 95') }]} />
-      <div className="grid gap-x-4 sm:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <NumberField id="ad-km" label={T(lang, 'Quilómetros por ano', 'Kilometres per year')} value={km} onChange={setKm} unit="km" min={0} max={200000} lang={lang} />
         <NumberField id="ad-cons" label={T(lang, 'Consumo', 'Consumption')} value={cons} onChange={setCons} unit="l/100 km" min={1} max={30} decimals={1} lang={lang} />
       </div>

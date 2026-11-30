@@ -8,8 +8,8 @@ const title = `Política de privacidade – ${SITE_NAMES[lang]}`;
 const description = GA4_ID ? 'Medição de audiência com Google Analytics e cookies, sem publicidade; os dados escritos ficam no seu navegador; registos do alojamento; os seus direitos.' : 'Os dados escritos ficam no seu navegador, sem cookies; registos do alojamento: os tratamentos do site, os seus direitos e a autoridade de controlo.';
 ---
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Privacidade' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">Política de privacidade</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Política de privacidade</h1>
     <p>Esta página descreve os tratamentos de dados pessoais ligados à utilização de {SITE_URL}, nos termos dos artigos 12.º a 14.º do Regulamento (UE) 2016/679 (RGPD) e da Lei n.º 58/2019, de 8 de agosto.</p>
     <h2>1. Responsável pelo tratamento</h2>
     <LegalIdentity lang={lang} />

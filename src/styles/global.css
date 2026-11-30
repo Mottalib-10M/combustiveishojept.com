@@ -38,6 +38,8 @@ h1, h2, h3, h4 { hyphens: auto; overflow-wrap: break-word; }
   main :not(.overflow-x-auto) > table { display: block; }
   .tableau-defile { box-shadow: inset -14px 0 12px -12px rgb(0 0 0 / .3); }
   .tableau-defile.fin { box-shadow: none; }
+  [data-indice-defilement]::before { content: attr(data-indice-defilement); display: block; position: sticky; left: 0; width: max-content; margin-bottom: .15rem; font-size: .8rem; line-height: 1.25; color: #475569; }
+  main table[data-indice-defilement], main .overflow-x-auto[data-indice-defilement] { margin-top: .75rem; }
 }
 
 /* Aide d'un champ (RECETTE §10.3) : dans une rangée à deux champs, si le voisin de droite n'a pas
@@ -85,12 +87,6 @@ header nav[aria-label] .nav-dropdown-panel { background: #FFFFFF !important; }
 #mobile-menu { background: #FFFFFF !important; }
 #mobile-menu, #mobile-menu a, #mobile-menu span, #mobile-menu button { color: #0F172A !important; }
 header nav[aria-label] img { background: #FFFFFF; border-radius: 7px; padding: 2px; }
-main > div.max-w-6xl > header:has(h1) { background: #046A38 !important; box-shadow: 0 0 0 100vmax #046A38; clip-path: inset(-3rem -100vmax 0 -100vmax); padding-top: 1.1rem !important; padding-bottom: 1.4rem !important; margin-bottom: 0 !important; border: 0 !important; }
-:is(main > div.max-w-6xl > header:has(h1)), :is(main > div.max-w-6xl > header:has(h1)) :not(svg, svg *) { color: #FFFFFF !important; border-color: rgba(255,255,255,.35) !important; }
-:is(main > div.max-w-6xl > header:has(h1)) a { text-decoration: underline; text-decoration-color: #DA291C; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-:is(main > div.max-w-6xl > header:has(h1)) h1 { letter-spacing: -0.02em; }
-:is(main > div.max-w-6xl > header:has(h1)) :is(a,li,div,span)[class*="bg-"]:not(h1) { background: rgba(255,255,255,.12) !important; }
-:is(main > div.max-w-6xl > header:has(h1)) :is(a,button)[class*="bg-"] { background: #DA291C !important; color: #FFFFFF !important; border-color: #DA291C !important; text-decoration: none; }
 main astro-island > div[class*="rounded"]:first-child { background: #FFFFFF !important; border-top: 6px solid #DA291C !important; }
 main > div.max-w-6xl > :is(section,div.prose,div.clamp):nth-of-type(odd) { background: #E1EDE7; box-shadow: 0 0 0 100vmax #E1EDE7; clip-path: inset(0 -100vmax); padding-top: 1.2rem; padding-bottom: 1.2rem; }
 main h2:not(footer h2) { color: #046A38 !important; text-decoration: none; border-bottom: 5px solid #DA291C; padding-bottom: .3rem; width: fit-content; }
@@ -107,7 +103,21 @@ footer { background: #0B2418 !important; border-top: 6px solid #DA291C !importan
 footer, footer *:not(svg, svg *) { color: #E5E7EB !important; border-color: rgba(255,255,255,.18) !important; }
 footer [class*="bg-"]:not(footer) { background: transparent !important; }
 footer a { text-decoration-color: #DA291C !important; }
-/* Fil d'Ariane posé au-dessus du bandeau : sur l'aplat, en blanc */
-main:has(> div.max-w-6xl > header > h1) > div:first-child:has(> nav[aria-label]) { background:#046A38; box-shadow:0 0 0 100vmax #046A38; clip-path:inset(-1rem -100vmax); position:relative; z-index:1; }
-main:has(> div.max-w-6xl > header > h1) > div:first-child:has(> nav[aria-label]) :is(a,span,li,p,time,svg) { color:#fff !important; }
+/* Bandeau unique (recette du 2026-11-28) : fil d'Ariane, titre et chapeau dans un seul conteneur peint [data-bandeau],
+   sur toutes les pages. Avant : bandeau sur l'accueil seulement, titre sur fond clair dans les pages intérieures
+   (le sélecteur main > div > header ne voyait pas le titre enveloppé d'un <article>). */
+main [data-bandeau] { background:#046A38; }
+main [data-bandeau] :is(a,span,li,p,h1,time,small,strong,em,div) { color:#fff !important; }
+main [data-bandeau] a { text-decoration:underline; text-decoration-color:#DA291C; text-decoration-thickness:2px; text-underline-offset:3px; }
+main [data-bandeau] h1 { letter-spacing:-0.02em; margin-top:0; }
+main [data-bandeau] p { margin-bottom:0; }
+/* Panneaux du menu du haut : liens foncés sur fond blanc (la règle blanche de la barre, plus précise, les rendait invisibles). */
+header nav[aria-label] > div:first-child .nav-dropdown-panel a { color:#0F172A !important; }
+header nav[aria-label] > div:first-child .nav-dropdown-panel a:hover { background:#E1EDE7 !important; color:#034C28 !important; }
+/* Menu « Distritos » (18 liens) : 2 colonnes, sinon les derniers liens passent sous un écran de portable (720 px). */
+header nav[aria-label] .nav-dropdown-panel:has(a:nth-child(11)) { width: 30rem; left: auto; right: 0; }
+header nav[aria-label] .nav-dropdown-panel:has(a:nth-child(11)) > div { display: grid; grid-template-columns: 1fr 1fr; gap: .125rem .25rem; }
+header nav[aria-label] .nav-dropdown-panel:has(a:nth-child(11)) > div > a { margin-top: 0; }
+/* Accueil et pages légales : la section teintée colle au bandeau, sans ruban blanc entre les deux. */
+main > [data-bandeau] + div:has(> :is(div.clamp, div.prose, section):first-child) { padding-top: 0; }
 /* === fin de la charte du pays === */

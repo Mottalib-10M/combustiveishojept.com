@@ -40,7 +40,7 @@ const tarjetas = [
 ].filter(Boolean) as Array<{ t: string; v: string; d: string; href: string }>;
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources}>
-  <header class="mb-3">
+  <header slot="bandeau">
     <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{x.h1}</h1>
     <p class="mt-2 text-lg text-navy-700">{x.intro(H)}</p>
   </header>

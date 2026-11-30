@@ -26,7 +26,7 @@ export default function AcoresCalc({ lang, continente, consumos, methodHref }: P
   const form = (
     <>
       <SelectField id="ac-fuel" label={T(lang, 'Combustível', 'Fuel')} value={fuel} onChange={(v) => setFuel(v as K)} options={(['gs', 'g95'] as K[]).map((k) => ({ value: k, label: nome(k) }))} />
-      <div className="grid gap-x-4 sm:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <NumberField id="ac-preco" label={T(lang, 'Preço afixado no seu posto', 'Price posted at your station')} value={preco} onChange={setPreco} unit="€/l" min={0.3} max={5} decimals={2} lang={lang} help={T(lang, 'Escreva o preço que vê na bomba', 'Type the price shown on the pump')} />
         <NumberField id="ac-litros" label={T(lang, 'Litros', 'Litres')} value={litros} onChange={setLitros} unit="l" min={1} max={200} lang={lang} />
         <NumberField id="ac-km" label={T(lang, 'Quilómetros por ano', 'Kilometres per year')} value={km} onChange={setKm} unit="km" min={0} max={200000} lang={lang} />

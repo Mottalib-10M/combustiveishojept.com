@@ -33,11 +33,11 @@ const methodHref = route('method', lang);
 const lido = POSTOS.ultimaAtualizacao;
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
+  <header slot="bandeau">
+    <h1 class="text-2xl font-bold text-navy-900 md:text-3xl">{x.h1}</h1>
+    <p class="mt-1 text-base text-navy-700 md:text-lg">{x.intro(H)}</p>
+  </header>
   <article>
-    <header class="mb-3">
-      <h1 class="text-2xl font-bold text-navy-900 md:text-3xl">{x.h1}</h1>
-      <p class="mt-1 text-base text-navy-700 md:text-lg">{x.intro(H)}</p>
-    </header>
     <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} class="mb-3" />
     <div data-outil>
       <Ferramenta tool={page.tool} lang={lang} opts={page.toolProps} methodHref={methodHref} />

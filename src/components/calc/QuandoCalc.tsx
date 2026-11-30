@@ -28,7 +28,7 @@ export default function QuandoCalc({ lang, efeito, semanas, segunda, fuel: f0 = 
   const form = (
     <>
       <SelectField id="qd-fuel" label={T(lang, 'Combustível', 'Fuel')} value={fuel} onChange={(v) => setFuel(v as Fuel)} options={fuelOpts(lang, FS)} />
-      <div className="grid gap-x-4 sm:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <NumberField id="qd-litros" label={T(lang, 'Litros por abastecimento', 'Litres per fill')} value={litros} onChange={setLitros} unit="l" min={1} max={200} lang={lang} />
         <NumberField id="qd-vezes" label={T(lang, 'Abastecimentos por mês', 'Fills per month')} value={vezes} onChange={setVezes} min={0} max={60} lang={lang} />
       </div>

@@ -7,8 +7,8 @@ import { displayDate } from '../../lib/format';
 const lang = 'pt';
 ---
 <PageLayout title={`Informação legal – ${SITE_NAMES[lang]}`} description="Informação legal do Combustíveis Hoje PT: editor, alojamento, responsabilidade, propriedade intelectual, origem dos dados da DGEG, da ENSE e do JORAM e lei aplicável ao site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Informação legal' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">Informação legal</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Informação legal</h1>
     <p>Em cumprimento do Decreto-Lei n.º 7/2004, de 7 de janeiro (comércio eletrónico), indicam-se os dados do titular deste site.</p>
     <h2>Editor</h2>
     <LegalIdentity lang={lang} />

@@ -25,7 +25,7 @@ export default function MarcasCalc({ lang, marcas, tipos, nacional, fuel: f0 = '
   const form = (
     <>
       <SelectField id="ma-fuel" label={T(lang, 'Combustível', 'Fuel')} value={fuel} onChange={(v) => { setFuel(v as Fuel); const l = marcas[v as Fuel] ?? []; if (!l.some((m) => m[0] === marca)) setMarca(l[0]?.[0] ?? ''); }} options={fuelOpts(lang, FS)} />
-      <div className="grid gap-x-4 sm:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <SelectField id="ma-marca" label={T(lang, 'Marca', 'Brand')} value={g?.[0] ?? ''} onChange={setMarca} options={lista.map((m) => ({ value: m[0], label: `${m[0]} (${m[3]})` }))} />
         <NumberField id="ma-litros" label={T(lang, 'Litros', 'Litres')} value={litros} onChange={setLitros} unit="l" min={1} max={200} lang={lang} />
       </div>

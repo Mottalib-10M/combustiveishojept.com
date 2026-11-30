@@ -21,7 +21,7 @@ export default function ImpostosCalc({ lang, isp, precos: p0, iva, fuel: f0 = 'g
   const form = (
     <>
       <SelectField id="im-fuel" label={T(lang, 'Combustível', 'Fuel')} value={fuel} onChange={(v) => { setFuel(v as Fuel); setPreco(precos[v as Fuel] ?? preco); }} options={fuelOpts(lang, FS)} />
-      <div className="grid gap-x-4 sm:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <NumberField id="im-preco" label={T(lang, 'Preço por litro', 'Price per litre')} value={preco} onChange={setPreco} unit="€/l" min={0.3} max={5} decimals={2} lang={lang} help={T(lang, 'Por omissão: média afixada no continente, ao cêntimo', 'Default: mainland posted average, to the cent')} />
         <NumberField id="im-litros" label={T(lang, 'Litros', 'Litres')} value={litros} onChange={setLitros} unit="l" min={1} max={200} lang={lang} />
       </div>

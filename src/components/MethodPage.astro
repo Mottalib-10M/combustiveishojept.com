@@ -30,7 +30,7 @@ const faqs = pt ? [
 ];
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: pt ? 'Início' : 'Home', path: route('home', lang) }, { name: h1, path }]), faqSchema(faqs, lang)]} faqs={faqs} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
   {pt ? (
   <div class="prose prose-slate max-w-none">
     <p>O Combustíveis Hoje PT junta três fontes oficiais. Os preços por posto vêm do registo que a Direção-Geral de Energia e Geologia mantém ao abrigo do Decreto-Lei n.º 243/2008: cada posto do continente comunica os preços que afixa. Lemos os {n(POSTOS.postos.length)} postos todos os dias; a última atualização lida é de {POSTOS.ultimaAtualizacao}. O preço médio diário da DGEG, publicado com um dia de atraso, cobre {n(DIAS_PMD.length)} dias, de <time datetime={DIAS_PMD[0]}>{displayDate(DIAS_PMD[0], tag)}</time> a <time datetime={ULTIMO_PMD}>{displayDate(ULTIMO_PMD, tag)}</time>. Os preços de referência diários da ENSE estão lidos até <time datetime={ULTIMO_ENSE}>{displayDate(ULTIMO_ENSE, tag)}</time>.</p>

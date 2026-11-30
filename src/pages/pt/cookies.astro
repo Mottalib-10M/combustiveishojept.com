@@ -7,8 +7,8 @@ const title = `Cookies – ${SITE_NAMES[lang]}`;
 const description = GA4_ID ? 'Cookies de medição de audiência do Google Analytics e nenhum outro: nomes, finalidade, duração máxima de 13 meses, fornecedor e como se opor.' : 'O site não instala cookies: o que escreve fica no seu navegador e nada é guardado no seu dispositivo.';
 ---
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Cookies' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">Cookies</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Cookies</h1>
     {GA4_ID ? (<>
     <p>O site instala cookies de medição de audiência do Google Analytics e só esses: nenhum cookie publicitário nem de redes sociais. O detalhe dos tratamentos está na <a href={route('privacy', lang)}>política de privacidade</a>.</p>
     <h2>Cookies instalados</h2>

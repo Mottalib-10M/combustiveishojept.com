@@ -24,7 +24,7 @@ export default function CustoCalc({ lang, precos: p0, minimos, consumos, km: k0 
   const form = (
     <>
       <SelectField id="cu-fuel" label={T(lang, 'Combustível', 'Fuel')} value={fuel} onChange={(v) => { const f = v as Fuel; setFuel(f); setCons(consumos[f]); setPreco(precos[f] ?? preco); }} options={fuelOpts(lang, FS)} />
-      <div className="grid gap-x-4 sm:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <NumberField id="cu-km" label={T(lang, 'Quilómetros por ano', 'Kilometres per year')} value={km} onChange={setKm} unit="km" min={0} max={200000} lang={lang} />
         <NumberField id="cu-cons" label={T(lang, 'Consumo', 'Consumption')} value={cons} onChange={setCons} unit="l/100 km" min={1} max={30} decimals={1} lang={lang} />
         <NumberField id="cu-preco" label={T(lang, 'Preço por litro', 'Price per litre')} value={preco} onChange={setPreco} unit="€/l" min={0.3} max={5} decimals={2} lang={lang} help={T(lang, 'Por omissão: média afixada no continente, ao cêntimo', 'Default: mainland posted average, to the cent')} />

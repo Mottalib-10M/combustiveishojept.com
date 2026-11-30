@@ -5,8 +5,8 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Contact Combustíveis Hoje PT: report a price, a station or a Monday estimate that looks wrong. We answer by e-mail and every correction is dated on the site. No phone line." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">Contact</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We read everything about the prices and the sums. There is no phone line and we never call anyone.</p>
     <h2>Report an error</h2>
     <p>A price does not match the pump, a station has changed brand or closed, or Monday’s estimate looks odd? Tell us the page, the station, the day and the time. Station prices are those each station reports to the DGEG: if a station has not updated its report, the fix has to come from it, and we read the data again every day.</p>
