@@ -1,4 +1,5 @@
 import { defineGuide, type Helpers } from '../../lib/guide-types';
+import { deDistrito } from '../../components/calc/nomes';
 
 const top = (h: Helpers, n = 6) => Object.entries(h.D.porDistrito('g95')).sort((a, b) => a[1].media - b[1].media);
 
@@ -20,7 +21,7 @@ export default defineGuide({
     faqs: (h) => [
       { q: 'A gasolina 95 está mais barata do que o gasóleo?', a: (() => { const d = h.D.statsDe('g95')!.media - h.D.statsDe('gs')!.media; return `Hoje ${d < 0 ? 'sim' : 'não'}: a diferença na média afixada é de ${h.c(d, true)} por litro da gasolina 95 face ao gasóleo simples. A ordem entre os dois muda com as cotações internacionais de cada produto. Mas um carro a gasóleo consome normalmente menos litros aos 100 km, por isso o custo por quilómetro é o que conta.`; })() },
       { q: 'Que diferença há entre gasolina simples 95 e especial 95?', a: `Ambas têm índice de octano 95. A especial leva aditivos de cada marca e custa hoje em média ${h.c(h.D.statsDe('g95e')!.media - h.D.statsDe('g95')!.media)} a mais por litro nos preços afixados. Se o manual do carro pede 95, qualquer das duas serve; a especial é uma escolha comercial, não uma exigência técnica.` },
-      { q: 'Em que distrito a gasolina 95 está mais barata hoje?', a: (() => { const t = top(h); return `Hoje é no distrito de ${t[0][0]}, com média afixada de ${h.l(t[0][1].media)}, e a mais cara no de ${t[t.length - 1][0]}, a ${h.l(t[t.length - 1][1].media)}. A distância entre os dois extremos, ${h.c(t[t.length - 1][1].media - t[0][1].media)}, é menor do que a que separa postos do mesmo concelho.`; })() },
+      { q: 'Em que distrito a gasolina 95 está mais barata hoje?', a: (() => { const t = top(h); return `Hoje é no distrito ${deDistrito(t[0][0])}, com média afixada de ${h.l(t[0][1].media)}, e a mais cara no ${deDistrito(t[t.length - 1][0])}, a ${h.l(t[t.length - 1][1].media)}. A distância entre os dois extremos, ${h.c(t[t.length - 1][1].media - t[0][1].media)}, é menor do que a que separa postos do mesmo concelho.`; })() },
     ],
     body: (h) => {
       const t = top(h), g = h.D.statsDe('g95')!, ge = h.D.statsDe('g95e')!, g98 = h.D.statsDe('g98')!;

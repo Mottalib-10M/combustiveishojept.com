@@ -9,3 +9,5 @@ export const ORDEM: Fuel[] = ['gs', 'g95', 'g98', 'gpl', 'ge', 'g95e'];
 export const fuelOpts = (l: 'pt' | 'en', lista: Fuel[] = ORDEM) => lista.map((f) => ({ value: f, label: FUEL_NOME[l][f] }));
 export const FUEL_IDX: Fuel[] = ORDEM;
 export const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** Préposition portugaise devant le nom du district : « distrito da Guarda », « do Porto », « de Lisboa ». */
+export const deDistrito = (d: string) => (d === 'Guarda' ? 'da Guarda' : d === 'Porto' ? 'do Porto' : `de ${d}`);

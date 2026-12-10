@@ -104,6 +104,18 @@ describe('estimation et rétro-test', () => {
     // trois semaines sans rien : pas d'estimation inventée
     expect(estimativa(ref, pmd, 'gs', addDays(lundi, 14))).toBeNull();
   });
+  it('jeudi sans donnée ENSE de la semaine : pas d’estimation d’un lundi passé', () => {
+    const ref: Record<string, number> = {}, pmd: Record<string, { gs: [number, number, number, number, number] }> = {};
+    const nivel = (w: number) => 1.5 + (w % 3) * 0.02;
+    for (let w = 0; w < 40; w++) {
+      const m = addDays('2025-12-29', 7 * w);
+      for (let i = 0; i < 5; i++) ref[addDays(m, i)] = nivel(w);
+      for (let i = 0; i < 7; i++) pmd[addDays(m, i)] = { gs: [2 + 0.5 * nivel(w - 1), 0, 0, 1, 0] };
+    }
+    const lundi = addDays('2025-12-29', 7 * 40);
+    pmd[lundi] = pmd[addDays(lundi, 1)] = { gs: [2.1, 0, 0, 1, 0] };
+    expect(estimativa(ref, pmd, 'gs', addDays(lundi, 3))).toBeNull();
+  });
 });
 
 describe('coûts et impôts', () => {
@@ -144,7 +156,18 @@ describe('données réelles (DGEG, ENSE, JORAM)', () => {
     const g = D.ENSE.decomp.gasoleo;
     expect(g.partes[0] / (g.preco - g.partes[0])).toBeCloseTo(0.23, 2);
   });
+  it('sources à jour : une panne fait échouer la tâche au lieu de passer au vert (panne ENSE du 2026-12-04 au 10)', () => {
+    const jours = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 86400000;
+    const ouvres = (a: string, b: string) => { let n = 0; for (let d = a; d < b; d = addDays(d, 1)) if (diaSemana(d) < 5) n++; return n; };
+    const hoje = D.ESTADO.hoje;
+    expect(jours(D.ENSE.lido.slice(0, 10), hoje), `ense.json lu le ${D.ENSE.lido}`).toBeLessThanOrEqual(3);
+    expect(ouvres(D.ULTIMO_ENSE, hoje), `dernier jour ENSE ${D.ULTIMO_ENSE}`).toBeLessThanOrEqual(4);
+    expect(jours(D.PMD.lido.slice(0, 10), hoje), `pmd.json lu le ${D.PMD.lido}`).toBeLessThanOrEqual(3);
+    expect(jours(D.ULTIMO_PMD, hoje), `dernier jour PMD ${D.ULTIMO_PMD}`).toBeLessThanOrEqual(3);
+  });
   it('l’estimation bat « ne bouge pas » pour le gasóleo et la gasolina, pas pour le GPL', () => {
+    // Pas d'estimation en début de semaine tant que les données manquent (null, pages prévues pour) : rien à juger.
+    if (!D.est('gs')) return;
     expect(D.est('gs')!.qualidade.publica).toBe(true);
     expect(D.est('g95')!.qualidade.publica).toBe(true);
     expect(D.est('gs')!.qualidade.semanas).toBeGreaterThan(80);

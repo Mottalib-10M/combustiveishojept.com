@@ -103,7 +103,8 @@ export function estimativa(ref: Record<string, number>, pmd: PmdFile['dias'], fu
   const diasPmd = Object.keys(pmd).filter((d) => d >= base && d <= hoje && pmd[d]?.[fuel]).sort();
   const precoBase = pmd[base]?.[fuel]?.[0] ?? (diasPmd.length ? pmd[diasPmd[0]][fuel]![0] : undefined);
   // Lundi matin : tant que la DGEG ou l'ENSE n'a rien publié pour la semaine en cours, on garde l'estimation de ce lundi.
-  if ((!a || precoBase == null) && recuo) return estimativa(ref, pmd, fuel, addDays(base, -1), false);
+  // Seulement le lundi : plus tard dans la semaine, ce lundi est passé (panne ENSE du 2026-12-04, « 7 de dezembro » affiché le 10).
+  if ((!a || precoBase == null) && recuo && diaSemana(hoje) === 0) return estimativa(ref, pmd, fuel, addDays(base, -1), false);
   if (!a || !b || precoBase == null || s.length < 20) return null;
   const bt = beta(s);
   const variacao = bt * (a.media - b.media);

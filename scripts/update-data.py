@@ -11,14 +11,14 @@ Sources (conditions lues le 2026-10-21, détail dans CONTRIBUTING-DONNEES.md) :
      en citant la DGEG, la date-heure de la dernière mise à jour et en reproduisant fidèlement les prix.
   2. ENSE, Preços de Referência : export du formulaire public (CSV « ; »)
      POST https://www.ense-epe.pt/precos-de-referencia/?action=xls  dataInicio=JJ/MM/AAAA dataFim=… fueltype=1|2|5
-     ENSE, Decomposição : valeurs du graphique de https://www.ense-epe.pt/decomposicao/
+     ENSE, Decomposição : valeurs du graphique de https://www.ense-epe.pt/decomposicao-de-preco/
   3. JORAM (Madeira), II série : Despacho Conjunto « Homologação dos preços máximos de venda ao público dos
      combustíveis », un par semaine, PDF publics de https://joram.madeira.gov.pt/joram/2serie/Ano%20de%20AAAA/
 
 Usage : python3 scripts/update-data.py [--hoje AAAA-MM-DD] [--sem-madeira]
 Un échec d'une source laisse son fichier précédent intact (le site garde la dernière donnée, datée).
 """
-import csv, datetime as dt, io, json, os, re, sys, time, urllib.parse, urllib.request
+import csv, datetime as dt, io, json, os, re, ssl, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'src', 'data')
@@ -27,12 +27,17 @@ DGEG = 'https://precoscombustiveis.dgeg.gov.pt/api/PrecoComb'
 # Combustíveis retidos : clé courte du site → identifiant DGEG
 FUEIS = {'gs': 2101, 'ge': 2105, 'g95': 3201, 'g95e': 3205, 'g98': 3400, 'gpl': 1120}
 DESDE = '2023-01-01'
+# Le serveur ENSE n'envoie pas son certificat intermédiaire (panne du 2026-12-04) : on le fournit nous-mêmes,
+# la vérification reste entière. Fichier tiré de l'AIA du certificat ENSE (crt.sectigo.com), valable jusqu'en 2036.
+SSL_CTX = ssl.create_default_context()
+SSL_CTX.load_verify_locations(os.path.join(ROOT, 'scripts', 'sectigo-ov-r36.pem'))
+SSL_CTX.verify_flags |= ssl.VERIFY_X509_PARTIAL_CHAIN  # défaut à partir de Python 3.13 ; la CI tourne en 3.12
 
 def get(url, data=None, tries=3, timeout=120):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, data=data, headers=UA)
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
                 return r.read()
         except Exception as e:  # réseau instable : on réessaie
             if i == tries - 1:
@@ -114,7 +119,7 @@ def ense(hoje):
             serie[d] = float(row[1].replace(',', '.'))
         ref[nome] = dict(sorted(serie.items()))
         print(f'  {nome}: {len(serie)} dias')
-    page = get('https://www.ense-epe.pt/decomposicao/').decode('utf-8', 'ignore')
+    page = get('https://www.ense-epe.pt/decomposicao-de-preco/').decode('utf-8', 'ignore')
     labels = re.search(r"const labels = \[(.*?)\];", page, re.S)
     lab = re.findall(r"'([^']+)'", labels.group(1)) if labels else []
     decomp = {}

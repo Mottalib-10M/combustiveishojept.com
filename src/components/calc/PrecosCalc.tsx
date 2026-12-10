@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from 'react';
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import { Frame, ResultPanel, TabelaPostos, T, eur, litro, cent, nr, quando, diaLongo, type L } from './kit';
-import { FUEL_NOME, fuelOpts, slug, type Fuel } from './nomes';
+import { FUEL_NOME, deDistrito, fuelOpts, slug, type Fuel } from './nomes';
 import { readParams, num, str, updateURL } from '../../lib/url-state';
 import type { BundlePrecos, PostosDistrito } from '../../lib/bundle';
 
@@ -41,7 +41,7 @@ export default function PrecosCalc({ lang, datos, fuel: f0 = 'gs', concelho: c0 
   const s = zona[cAtual]?.[fuel];
   const nac = datos.nacional[fuel];
   const lista = cache[dist]?.[cAtual]?.[fuel] ?? [];
-  const nome = cAtual === '*' ? T(lang, `distrito de ${dist}`, `${dist} district`) : `${cAtual} (${dist})`;
+  const nome = cAtual === '*' ? T(lang, `distrito ${deDistrito(dist)}`, `${dist} district`) : `${cAtual} (${dist})`;
   const out = useMemo(() => {
     if (!s) return null;
     const [media, min, n] = s;

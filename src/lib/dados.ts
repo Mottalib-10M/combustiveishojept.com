@@ -12,7 +12,7 @@ import estadoRaw from '../data/estado.json';
 import type { Fuel, PostosFile, PmdFile, EnseFile, MadeiraFile, Estado } from './engine/tipos';
 import { FUELS } from './engine/tipos';
 import { comPreco, stats, maisBaratos, agrupar, type PostoPreco, type Stats } from './engine/precos';
-import { estimativa, SERIE, addDays, diaSemana, segundaDe, type Estimativa } from './engine/previsao';
+import { estimativa, SERIE, addDays, diaSemana, segundaDe, proximaSegunda, type Estimativa } from './engine/previsao';
 
 export const POSTOS = postosRaw as unknown as PostosFile;
 export const PMD = pmdRaw as unknown as PmdFile;
@@ -102,7 +102,7 @@ export const decompEnse = (fuel: Fuel) => {
 };
 
 export const MADEIRA_ATUAL = MADEIRA.despachos[MADEIRA.despachos.length - 1];
-export { diaSemana };
+export { diaSemana, proximaSegunda };
 
 /* ——— Références par district pour les textes (toujours recalculées : un classement change d'un jour à l'autre) ——— */
 /** Rang du district parmi les 18 pour ce combustível (1 = moyenne affichée la plus basse). */
